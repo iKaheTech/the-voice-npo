@@ -37,6 +37,13 @@ export interface Story {
   image: { src: string; alt: string };
 }
 
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export const site = {
   name: 'The Voice NPO',
   description:
@@ -58,6 +65,7 @@ export const site = {
       ],
     },
     { label: 'Stories', href: '/#stories' },
+    { label: 'Gallery', href: '/gallery' },
     { label: 'Contact', href: '/#contact' },
   ] satisfies NavItem[],
   hero: {
@@ -158,9 +166,9 @@ export const site = {
   impact: {
     heading: 'We’re changing the narrative, one voice at a time.',
     stats: [
-      { value: '[00]+', label: 'People reached' },
-      { value: '[00]', label: 'Campaigns & events' },
-      { value: '[00]', label: 'Partner organisations' },
+      { value: '3000+', label: 'People reached' },
+      { value: '57', label: 'Campaigns & events' },
+      { value: '16', label: 'Partner organisations' },
     ] satisfies Stat[],
   },
   stories: {
@@ -203,6 +211,126 @@ export const site = {
         },
       },
     ] satisfies Story[],
+  },
+  gallery: {
+    heading: 'Our work in pictures',
+    lead: 'Moments from learner programmes, community activities, exhibitions and advocacy.',
+    images: [
+      {
+        src: '/assets/gallery/gallery-01.jpg',
+        alt: 'A group of learners in school uniform holding copies of the SPARK publication outdoors',
+        width: 960,
+        height: 720,
+      },
+      {
+        src: '/assets/gallery/gallery-02.jpg',
+        alt: 'The Voice NPO campaign graphic calling for the safety of women in South Africa',
+        width: 526,
+        height: 789,
+      },
+      {
+        src: '/assets/gallery/gallery-03.jpg',
+        alt: 'A spacious exhibition displaying learner photographs, stories and reflection boards',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-04.jpg',
+        alt: 'A displayed photograph of smiling learners and an educator at an exhibition',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-05.jpg',
+        alt: 'A photograph of learners and their educator presented as part of an exhibition',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-06.jpg',
+        alt: 'Colourful learner reflection notes arranged on feedback boards',
+        width: 590,
+        height: 332,
+      },
+      {
+        src: '/assets/gallery/gallery-07.jpg',
+        alt: 'Visitors engaging with a learner experience exhibition in a presentation space',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-08.jpg',
+        alt: 'Two learners using smartphones during a digital learning activity',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-09.jpg',
+        alt: 'A learner completing an educational activity on a tablet in class',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-10.jpg',
+        alt: 'Learners working together on smartphones during a classroom activity',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-11.jpg',
+        alt: 'Learners and facilitators gathered together after a classroom programme session',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-12.jpg',
+        alt: 'Learners seated in a circle listening during a facilitated classroom discussion',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-13.jpg',
+        alt: 'Learners taking part in a group discussion in their classroom',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-14.jpg',
+        alt: 'Learners completing written reflection activities during a programme session',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-15.jpg',
+        alt: 'Two facilitators speaking to learners during a classroom programme',
+        width: 443,
+        height: 590,
+      },
+      {
+        src: '/assets/gallery/gallery-16.jpg',
+        alt: 'A facilitator helping a learner use a tablet during a digital activity',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-17.jpg',
+        alt: 'A small group of learners collaborating around a smartphone in class',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-18.jpg',
+        alt: 'Two learners sharing a mobile device during a classroom exercise',
+        width: 590,
+        height: 443,
+      },
+      {
+        src: '/assets/gallery/gallery-19.jpg',
+        alt: 'Facilitators supporting small learner groups during a classroom activity',
+        width: 590,
+        height: 443,
+      },
+    ] satisfies GalleryImage[],
   },
   donate: {
     heading: 'Be part of the change',
