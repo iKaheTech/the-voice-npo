@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
 
@@ -25,7 +26,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="wrap bar">
-        <a className="brand" href="#top" aria-label="The Voice NPO home">
+        <Link className="brand" href="/" aria-label="The Voice NPO home">
           <Image
             src="/assets/logo.jpg"
             alt="The Voice NPO — Advocacy, Community, Empowerment"
@@ -33,7 +34,7 @@ export default function Header() {
             height={420}
             priority
           />
-        </a>
+        </Link>
         <button
           ref={buttonRef}
           className="menu-btn"
@@ -48,16 +49,16 @@ export default function Header() {
           <ul>
             {site.nav.map((item) => (
               <li key={item.label} className={item.children ? 'has-sub' : undefined}>
-                <a href={item.href} onClick={closeMenu}>
+                <Link href={item.href} onClick={closeMenu}>
                   {item.label}
-                </a>
+                </Link>
                 {item.children ? (
                   <ul className="sub">
                     {item.children.map((child) => (
                       <li key={child.label}>
-                        <a href={child.href} onClick={closeMenu}>
+                        <Link href={child.href} onClick={closeMenu}>
                           {child.label}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -65,9 +66,9 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-sun" href="#donate" onClick={closeMenu}>
+          <Link className="btn btn-sun" href="/#donate" onClick={closeMenu}>
             Donate
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

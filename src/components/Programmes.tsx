@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Link from 'next/link';
 import { type Accent, site } from '@/content/site';
 
 const accent = (value: Accent) =>
@@ -20,9 +21,9 @@ export default function Programmes() {
               </span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <a className="more" href={item.href}>
-                Learn more<span className="sr"> about {item.title}</span> →
-              </a>
+              <Link className="more" href={item.href}>
+                Learn more<span className="sr"> about {item.title}</span>
+              </Link>
             </li>
           ))}
         </ul>

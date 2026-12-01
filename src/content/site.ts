@@ -13,10 +13,13 @@ export interface Pillar {
 }
 
 export interface Programme {
+  slug: string;
   title: string;
   body: string;
   href: string;
   accent: Accent;
+  details: string[];
+  highlights: string[];
 }
 
 export interface Stat {
@@ -25,10 +28,12 @@ export interface Stat {
 }
 
 export interface Story {
+  slug: string;
   kicker: string;
   headline: string;
   body: string;
   href: string;
+  details: string[];
   image: { src: string; alt: string };
 }
 
@@ -39,21 +44,21 @@ export const site = {
   facebook: 'https://www.facebook.com/p/The-Voice-NPO-61556719386449/',
   announcement: {
     text: 'Join our next community action day — details coming soon',
-    href: '#donate',
+    href: '/#donate',
   },
   nav: [
-    { label: 'About', href: '#about' },
+    { label: 'About', href: '/#about' },
     {
       label: 'Programmes',
-      href: '#programmes',
+      href: '/#programmes',
       children: [
-        { label: 'Digital Learning', href: '#programmes' },
-        { label: 'Learn4Life', href: '#programmes' },
-        { label: 'Change Maker Educator Programme', href: '#programmes' },
+        { label: 'Digital Learning', href: '/programmes/digital-learning' },
+        { label: 'Learn4Life', href: '/programmes/learn4life' },
+        { label: 'Change Maker Educator', href: '/programmes/change-maker-educator' },
       ],
     },
-    { label: 'Stories', href: '#stories' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Stories', href: '/#stories' },
+    { label: 'Contact', href: '/#contact' },
   ] satisfies NavItem[],
   hero: {
     eyebrow: 'The Voice NPO',
@@ -110,25 +115,43 @@ export const site = {
   },
   programmes: {
     heading: 'Our programmes',
-    lead: '[One-line introduction to The Voice NPO’s programmes.]',
+    lead: 'Education and community programmes that help young people build knowledge, confidence and the skills to act.',
     items: [
       {
+        slug: 'digital-learning',
         title: 'Digital Learning',
         accent: 'green',
-        href: '#',
-        body: '[One or two sentences from the client: who this programme is for and what participants gain.]',
+        href: '/programmes/digital-learning',
+        body: 'Helping learners build confidence and practical skills through supported digital learning.',
+        details: [
+          'Digital Learning helps learners use technology as a practical tool for education, communication and everyday problem-solving.',
+          'Sessions are designed to build confidence through guided, hands-on learning in a supportive environment.',
+        ],
+        highlights: ['Practical digital skills', 'Guided learning', 'Confidence with technology'],
       },
       {
+        slug: 'learn4life',
         title: 'Learn4Life',
         accent: 'blue',
-        href: '#',
-        body: '[One or two sentences from the client: who this programme is for and what participants gain.]',
+        href: '/programmes/learn4life',
+        body: 'Equipping learners with knowledge about HIV/AIDS prevention, responsible choices and challenging stigma.',
+        details: [
+          'Learn4Life creates space for honest, age-appropriate conversations about HIV/AIDS awareness and prevention.',
+          'Learners explore responsible decision-making, challenge stigma and build the knowledge needed to make healthier choices.',
+        ],
+        highlights: ['HIV/AIDS awareness', 'Responsible decision-making', 'Confidence and resilience'],
       },
       {
-        title: 'Change Maker Educator Programme',
+        slug: 'change-maker-educator',
+        title: 'Change Maker Educator',
         accent: 'orange',
-        href: '#',
-        body: '[One or two sentences from the client: who this programme is for and what participants gain.]',
+        href: '/programmes/change-maker-educator',
+        body: 'Supporting educators to help young people become informed, confident change makers in their schools and communities.',
+        details: [
+          'The programme supports educators as they guide young people to understand local challenges and take constructive action.',
+          'It encourages learning environments where confidence, participation and community responsibility can grow.',
+        ],
+        highlights: ['Educator support', 'Youth participation', 'Community minded leadership'],
       },
     ] satisfies Programme[],
   },
@@ -144,20 +167,36 @@ export const site = {
     heading: 'Voice Stories',
     items: [
       {
-        kicker: 'Story one',
-        headline: '[Name]’s story: [one-line headline]',
-        href: '#',
-        body: '[Two sentences from the client about this person or campaign and what changed.]',
+        slug: 'greener-communities',
+        kicker: 'Learner story',
+        headline: 'Growing confidence through environmental action',
+        href: '/stories/greener-communities',
+        body: 'From learning about sustainability to taking practical action, a learner reflects on the confidence and responsibility that grew alongside two young seedlings.',
+        details: [
+          'Before taking part in the environmental activity, I understood that looking after nature was important, but I had never thought about the difference I could make myself.',
+          'Planting and caring for seedlings changed that. I learned how much patience and responsibility it takes to help something grow. Each small task gave me a reason to keep showing up and do my part.',
+          'The experience also helped me feel more confident. I was not only learning about sustainability; I was contributing to my school and community in a practical way.',
+          'Now I see that change does not always begin with a big project. It can begin with one seedling, one learner and one decision to care for the place we share.',
+          'I want other young people to know that their actions matter. When we work together and take responsibility, we can build communities that are healthier, greener and full of hope.',
+        ],
         image: {
           src: '/assets/story-1.webp',
           alt: 'A learner in a navy school uniform and beanie holding two young tree seedlings beside a fence',
         },
       },
       {
-        kicker: 'Story two',
-        headline: '[Name]’s story: [one-line headline]',
-        href: '#',
-        body: '[Two sentences from the client about this person or campaign and what changed.]',
+        slug: 'healthier-choices',
+        kicker: 'Learner story',
+        headline: 'Clearer knowledge for healthier choices',
+        href: '/stories/healthier-choices',
+        body: 'A learner shares how Learn4Life replaced uncertainty with practical knowledge, confidence and a healthier way of thinking about the future.',
+        details: [
+          'Before Learn4Life, I had heard many different things about HIV/AIDS, and it was not always easy to know what was true. Some topics felt difficult to discuss openly.',
+          'The session gave me clear information about prevention and helped me understand why responsible decisions matter. We also learned how stigma can isolate people and why everyone deserves respect and support.',
+          'Learning in a safe environment made me feel more comfortable and confident. The information was practical, and I could connect it to choices that young people face.',
+          'I left with more than facts. I felt better prepared to protect my health, challenge harmful myths and speak responsibly with others.',
+          'Knowledge can change the way we see ourselves and our future. Learn4Life showed me that informed choices are a form of strength.',
+        ],
         image: {
           src: '/assets/story-2.webp',
           alt: 'A smiling learner in a navy school uniform standing in front of a Change Maker Network banner',
@@ -167,8 +206,8 @@ export const site = {
   },
   donate: {
     heading: 'Be part of the change',
-    body: 'Your gift helps a community speak up, organise and be heard. [Add banking or payment-link details.]',
-    href: '#',
+    body: 'Your support helps communities speak up, organise and be heard. Get in touch to learn how you can support the work.',
+    href: 'mailto:matselisoletsie10@gmail.com?subject=Supporting%20The%20Voice%20NPO',
   },
   footer: {
     links: [
@@ -188,6 +227,6 @@ export const site = {
       phone: '060 177 6462',
     },
     legal:
-      'The Voice NPO is a registered non-profit organisation. NPO No: [TBC] | PBO No: [TBC, if applicable]',
+      'The Voice NPO empowers communities, drives change and advocates for justice and sustainability.',
   },
 } as const;

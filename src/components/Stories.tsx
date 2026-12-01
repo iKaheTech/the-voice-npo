@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { type Story, site } from '@/content/site';
 
 function StoryRow({ story }: { story: Story }) {
@@ -16,9 +17,9 @@ function StoryRow({ story }: { story: Story }) {
         <p className="kicker">{story.kicker}</p>
         <h3>{story.headline}</h3>
         <p>{story.body}</p>
-        <a className="btn btn-ghost" href={story.href}>
+        <Link className="btn btn-ghost" href={story.href}>
           Read more
-        </a>
+        </Link>
       </div>
     </article>
   );
@@ -30,7 +31,7 @@ export default function Stories() {
       <div className="wrap">
         <h2 id="stories-h">{site.stories.heading}</h2>
         {site.stories.items.map((story) => (
-          <StoryRow story={story} key={story.kicker} />
+          <StoryRow story={story} key={story.slug} />
         ))}
       </div>
     </section>

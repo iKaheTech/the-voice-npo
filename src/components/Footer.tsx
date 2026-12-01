@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { site } from '@/content/site';
 
 export default function Footer() {
@@ -9,9 +10,9 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <a className="logo-plate" href="#top" aria-label="Back to the top">
+            <Link className="logo-plate" href="/" aria-label="The Voice NPO home">
               <Image src="/assets/logo.jpg" alt="The Voice NPO" width={420} height={420} />
-            </a>
+            </Link>
             <ul className="links">
               {footer.links.map((link) => (
                 <li key={link.label}>
